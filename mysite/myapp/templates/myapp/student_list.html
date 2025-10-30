@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Students List</title>
+  </head>
+  <body>
+    <h2>All Students</h2>
+    <ul>
+      {% for student in students %}
+      <li>
+        {{ student.name }} - {{ student.age }} years old {% if student.image %}
+        <br />
+        <img src="{{ student.image.url }}" width="120" />
+        {% endif %}
+      </li>
+      {% empty %}
+      <li>No students found.</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
